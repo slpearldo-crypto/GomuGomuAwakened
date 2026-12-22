@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "gomu",
+  "version": "${version}",
+  "name": "Gomu Gomu Awakened",
+  "description": "A fan-made rubber power mod for Minecraft 1.15.2.",
+  "authors": ["Mod project"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.gomu.GomuGomuMod"],
+    "client": ["com.gomu.client.GomuClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.11.0",
+    "fabric": "*",
+    "minecraft": "1.15.2",
+    "java": ">=8"
+  }
+}
