@@ -31,7 +31,7 @@ public final class GomuServerState {
             Box area = player.getBoundingBox().expand(10.0);
             for (LivingEntity target : player.world.getEntitiesByClass(
                     LivingEntity.class, area, e -> e != player && e.isAlive())) {
-                target.damage(net.minecraft.entity.damage.DamageSource.player(player), 8.0 + charge * 0.05);
+                target.damage(net.minecraft.entity.damage.DamageSource.player(player), 8.0F + charge * 0.05F);
             }
         } else if (skill == 1 || skill == 2) { // Piston / Bazooka: ray target
             Vec3d start = player.getCameraPosVec(1.0F);
@@ -40,14 +40,14 @@ public final class GomuServerState {
             Box search = player.getBoundingBox().stretch(direction.multiply(range)).expand(1.5);
             LivingEntity nearest = null;
             double best = range * range;
-            for (LivingEntity target : player.world.getEntitiesByClass(
+            for (LivingEntity target : player.world.getEntities(
                     LivingEntity.class, search, e -> e != player && e.isAlive())) {
                 double d = target.squaredDistanceTo(player);
                 if (d < best) { best = d; nearest = target; }
             }
             if (nearest != null) {
                 nearest.damage(net.minecraft.entity.damage.DamageSource.player(player),
-                        skill == 2 ? damage * 1.6 : damage);
+                        skill == 2 ? damage * 1.6F : damage
             }
         }
         cooldowns.put(player.getUuid(), now + 8);
