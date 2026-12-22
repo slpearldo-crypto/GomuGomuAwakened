@@ -1,18 +1,27 @@
+
 package com.gomu;
 
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
-import net.minecraft.util.PacketByteBuf;
-import io.netty.buffer.Unpooled;
+import net.fabricmc.fabric.api.network.ServerSidePacketRegistry;
+import net.minecraft.server.network.ServerPlayerEntity;
 
 public final class GomuNetworking {
+
     private GomuNetworking() {}
 
     public static void registerServer() {
-        ServerPlayNetworking.registerGlobalReceiver(GomuGomuMod.ACTION_PACKET,
-            (server, player, handler, buf, responseSender) -> {
-                final int skill = buf.readVarInt();
-                final int charge = buf.readVarInt();
-                server.execute(() -> GomuServerState.action(player, skill, charge));
-            });
+        ServerSidePacketRegistry.INSTANCE.register(
+            GomuGomuMod.ACTION_PACKET,
+            (packetContext, attachedData) -> {
+                final int skill = attachedData.readVarInt();
+                final int charge = attachedData.readVarInt();
+
+                packetContext.getTaskQueue().execute(() -> {
+                    ServerPlayerEntity player =
+                        (ServerPlayerEntity) packetContext.getPlayer();
+
+                    GomuServerState.action(player, skill, charge);
+                });
+            }
+        );
     }
 }
