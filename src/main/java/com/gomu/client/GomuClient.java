@@ -70,3 +70,4 @@ public class GomuClient implements ClientModInitializer {
             GomuGomuMod.ACTION_PACKET, buf
         );
     }
+}
